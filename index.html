@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Chỉ dành cho mạng nội bộ</title>
+<title>Chỉ dành cho mạng nội bộ · Local network only</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{color-scheme:dark}
@@ -31,8 +31,8 @@ body{
 }
 .card{
   position:relative;
-  max-width:460px;width:100%;
-  padding:38px 32px 32px;
+  max-width:470px;width:100%;
+  padding:42px 32px 32px;
   border-radius:24px;
   background:rgba(17,21,31,.78);
   border:1px solid rgba(255,255,255,.09);
@@ -40,6 +40,23 @@ body{
   -webkit-backdrop-filter:blur(18px);
   box-shadow:0 24px 70px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
   text-align:center;
+}
+.lang-switch{
+  position:absolute;top:16px;right:16px;
+  display:inline-flex;padding:3px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.08);
+}
+.lang-switch button{
+  padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:600;
+  background:transparent;color:#9ca3af;
+  border:0;cursor:pointer;
+}
+.lang-switch button.active{
+  background:rgba(255,255,255,.14);
+  color:#ffffff;
 }
 .icon-wrap{
   width:64px;height:64px;margin:0 auto 22px;
@@ -75,16 +92,21 @@ p{
   margin-bottom:26px;
 }
 p strong{color:#e5e7eb;font-weight:600}
+.sub-en{
+  display:block;margin-top:10px;padding-top:10px;
+  border-top:1px solid rgba(255,255,255,.07);
+  font-size:13.5px;color:#6b7280;
+}
 .actions{
   display:flex;gap:10px;justify-content:center;flex-wrap:wrap;
 }
-button{
+.actions button{
   appearance:none;border:0;cursor:pointer;
   padding:11px 20px;border-radius:12px;
   font-size:14px;font-weight:600;font-family:inherit;
   transition:transform .12s ease, background .15s ease, border-color .15s ease;
 }
-button:active{transform:scale(.97)}
+.actions button:active{transform:scale(.97)}
 .btn-primary{
   background:linear-gradient(135deg,#f43f5e,#e11d48);
   color:#fff;
@@ -102,19 +124,56 @@ button:active{transform:scale(.97)}
 <body>
 <div class="grid-bg" aria-hidden="true"></div>
 <main class="card">
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" id="btn-vi" class="active" onclick="setLang('vi')">VI</button>
+    <button type="button" id="btn-en" onclick="setLang('en')">EN</button>
+  </div>
   <div class="icon-wrap" aria-hidden="true">
     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="11" width="18" height="11" rx="2.5"/>
       <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
     </svg>
   </div>
-  <div class="pill"><span class="dot"></span>Chỉ dành cho mạng nội bộ</div>
-  <h1>Truy cập bị giới hạn</h1>
-  <p>Trang web này chỉ khả dụng khi thiết bị của bạn đang kết nối vào <strong>mạng nội bộ</strong>. Vui lòng kết nối đúng mạng rồi thử tải lại.</p>
+  <div class="pill"><span class="dot"></span><span id="t-pill">Chỉ dành cho mạng nội bộ</span></div>
+  <h1 id="t-title">Truy cập bị giới hạn</h1>
+  <p id="t-desc">Trang web này chỉ khả dụng khi thiết bị của bạn đang kết nối vào <strong>mạng nội bộ</strong>. Vui lòng kết nối đúng mạng rồi thử tải lại.<span class="sub-en">Local network access only. Please connect to the internal network and reload.</span></p>
   <div class="actions">
-    <button class="btn-primary" onclick="location.reload()">Thử tải lại</button>
-    <button class="btn-ghost" onclick="history.length>1?history.back():location.href='about:blank'">Quay lại</button>
+    <button class="btn-primary" id="t-reload" onclick="location.reload()">Thử tải lại</button>
+    <button class="btn-ghost" id="t-back" onclick="history.length>1?history.back():location.href='about:blank'">Quay lại</button>
   </div>
 </main>
+<script>
+const copy={
+  vi:{
+    title:'Chỉ dành cho mạng nội bộ',
+    pill:'Chỉ dành cho mạng nội bộ',
+    h1:'Truy cập bị giới hạn',
+    desc:'Trang web này chỉ khả dụng khi thiết bị của bạn đang kết nối vào <strong>mạng nội bộ</strong>. Vui lòng kết nối đúng mạng rồi thử tải lại.<span class="sub-en">Local network access only. Please connect to the internal network and reload.</span>',
+    reload:'Thử tải lại',
+    back:'Quay lại'
+  },
+  en:{
+    title:'Local network only',
+    pill:'Local network only',
+    h1:'Access restricted',
+    desc:'This site is only available when your device is connected to the <strong>local network</strong>. Please connect to the right network and try reloading.<span class="sub-en">Chỉ dành cho mạng nội bộ. Vui lòng kết nối đúng mạng rồi thử tải lại.</span>',
+    reload:'Try again',
+    back:'Go back'
+  }
+};
+function setLang(l){
+  const c=copy[l]||copy.vi;
+  document.documentElement.lang=l;
+  document.title=c.title;
+  document.getElementById('t-pill').textContent=c.pill;
+  document.getElementById('t-title').textContent=c.h1;
+  document.getElementById('t-desc').innerHTML=c.desc;
+  document.getElementById('t-reload').textContent=c.reload;
+  document.getElementById('t-back').textContent=c.back;
+  document.getElementById('btn-vi').classList.toggle('active',l==='vi');
+  document.getElementById('btn-en').classList.toggle('active',l==='en');
+}
+setLang((navigator.language||'vi').toLowerCase().startsWith('vi')?'vi':'en');
+</script>
 </body>
 </html>
